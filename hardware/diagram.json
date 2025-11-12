@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 25.8,
+      "left": 137.2,
+      "attrs": { "color": "#eeefed" }
+    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 249.6, "left": 264.04, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 176, "left": -56.8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 257.9, "left": 19, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 111.6,
+      "left": 234.2,
+      "attrs": { "color": "red", "flip": "" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 187.2,
+      "left": 220.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 136.8,
+      "left": 491.4,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "bb1:bp.11", "red", [ "h9.75", "v-67.2", "h8" ] ],
+    [ "esp:GND.2", "bb1:bn.18", "blue", [ "v0" ] ],
+    [ "ldr1:VCC", "bb1:bp.1", "red", [ "h28.8", "v20.1" ] ],
+    [ "bb1:bn.1", "ldr1:GND", "blue", [ "v-1.3", "h-46.4", "v-18.8" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "v95.3", "h153.45" ] ],
+    [ "pot1:GND", "bb1:bn.3", "blue", [ "v9.6", "h144", "v-113.9" ] ],
+    [ "pot1:SIG", "esp:35", "green", [ "v19.2", "h57.2", "v-19.2" ] ],
+    [ "pot1:VCC", "bb1:bp.3", "red", [ "v28.8", "h114.4", "v-143.1" ] ],
+    [ "bz1:1", "bb1:bn.25", "blue", [ "v0" ] ],
+    [ "esp:27", "bz1:2", "white", [ "h0" ] ],
+    [ "led1:A", "esp:26", "green", [ "v0" ] ],
+    [ "led1:A", "bb1:11b.g", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:10b.g", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:10b.h", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:bn.8", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
